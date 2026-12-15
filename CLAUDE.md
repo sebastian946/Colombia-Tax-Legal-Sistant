@@ -26,7 +26,7 @@ uv run python main.py
 uv run python -m embeddings.chunks_docs                  # parse every file in docs/ -> data/chunks.jsonl
 uv run python -m embeddings.chunks_docs docs/X.pdf --out /tmp/x.jsonl --max-chars 4000
 ```
-Run backend modules with `-m` from `backend/` so that `from models.models import ...` resolves.
+Imports are relative to `backend/` (`from models.models import ...`): run modules with `-m` from `backend/`. `chunks_docs.py` also adds `backend/` to `sys.path` so it can be run directly as a file.
 
 Frontend (run from `frontend/`):
 ```bash

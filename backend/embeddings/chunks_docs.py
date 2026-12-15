@@ -1,6 +1,6 @@
 """Parse the legal sources in backend/docs (PDF or HTML) into article-level chunks.
 
-Run from backend/:
+Run from backend/ (or run the file directly from any directory: `uv run chunks_docs.py`):
     uv run python -m embeddings.chunks_docs                 # every file in docs/
     uv run python -m embeddings.chunks_docs docs/X.pdf      # only some files
 
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 import unicodedata
 from dataclasses import dataclass, field
 from datetime import date
@@ -24,9 +25,14 @@ from pathlib import Path
 
 import pymupdf
 
-from models.models import ArticleData, DocData
-
 BACKEND_DIR = Path(__file__).resolve().parent.parent
+
+# Run as a plain script (`uv run chunks_docs.py`), Python only puts embeddings/ on the path,
+# so `models` cannot be found. Add backend/ so it works from any directory.
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from models.models import ArticleData, DocData  # noqa: E402
 DOCS_DIR = BACKEND_DIR / "docs"
 OUTPUT_FILE = BACKEND_DIR / "data" / "chunks.jsonl"
 
