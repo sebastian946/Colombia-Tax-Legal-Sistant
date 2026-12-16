@@ -9,3 +9,13 @@ dependencies = [
     "pydantic-settings>=2.16.4",
     "pymupdf>=2.2",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["corpus: parses the real PDFs in docs/ (slower, needs the files)"]

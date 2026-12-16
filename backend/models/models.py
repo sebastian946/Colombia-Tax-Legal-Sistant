@@ -24,6 +24,20 @@ class ArticleData(BaseModel):
     chunk_count: int = 1
 
 
+class ReferenceEdge(BaseModel):
+    """A reference from one article (or concept) to another norm, found in its text."""
+
+    source_id: str                         # article node id: the chunk id without "-pN", e.g. "cst-art-64"
+    source_law: str
+    source_article: Optional[str] = None
+    relation: str                          # see graph.references.RELATIONS
+    target_law: Optional[str] = None       # normalized, e.g. "Ley 789 de 2002", "Sentencia C-401 de 2005"
+    target_article: Optional[str] = None   # e.g. "28", "356-2"; None when the whole norm is cited
+    target_id: Optional[str] = None        # node id when the target article is in our corpus, e.g. "et-art-356-2"
+    evidence: str                          # the text the edge was extracted from
+    in_history: bool = False               # found in historical_text (an earlier wording), not the current text
+
+
 class DocData(BaseModel):
     doc: str
     law: str
